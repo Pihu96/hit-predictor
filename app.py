@@ -10,13 +10,15 @@ import streamlit as st
 
 from pathlib import Path
 
-APP_DIR  = Path(__file__).parent
-DATA_DIR = APP_DIR / "data" / "exports"
+# Use the repository folder (works on Streamlit Cloud)
+ROOT = Path(__file__).resolve().parent
+DATA_DIR = ROOT / "data" / "exports"
 
 available = {
-    "Latest (exports, with flags)": DATA_DIR / "predictions_with_flags.csv",
-    "Latest (exports, scores only)": DATA_DIR / "latest_predictions.csv",
+    "Pre-release model": DATA_DIR / "predictions_with_flags.csv",
+    "Week-1 model":      DATA_DIR / "latest_predictions.csv",
 }
+
 
 
 # ⇩⇩ ADD THESE LINES ⇩⇩
